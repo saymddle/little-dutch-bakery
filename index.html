@@ -12,6 +12,8 @@ body{margin:0;background:#F7F0E2}
 a{color:#14306B}a:hover{color:#3A5CA3}
 input,select,textarea{font-family:inherit}
 .m-show{display:none}
+@keyframes ldb-spin{to{transform:rotate(360deg)}}
+.ldb-sails{transform-box:view-box;transform-origin:190px 178px;animation:ldb-spin 14s linear infinite;will-change:transform}
 @media (max-width: 760px){
 .m-hide{display:none!important}
 .m-show{display:inline-flex!important}
@@ -21,7 +23,7 @@ input,select,textarea{font-family:inherit}
 .m-nob{border-left:none!important;border-right:none!important}
 .m-bt{border-top:3px double #14306B!important}
 .m-crest{width:150px!important;height:76px!important}
-.m-crest svg{width:150px;height:157px;top:-12px!important}
+.m-crest img{width:150px!important;top:4px!important}
 .m-col{flex-direction:column!important;align-items:flex-start!important;text-align:left}
 .m-story{padding:64px 20px 300px!important}
 .m-badge{width:124px!important;height:124px!important;right:18px!important;bottom:18px!important}
@@ -62,32 +64,8 @@ input,select,textarea{font-family:inherit}
         <a href="#gallery" style="text-decoration: none; padding: 10px 0">Gallery</a>
       </nav>
 
-      <a href="#top" aria-label="Little Dutch Bakery home" class="m-crest" style="flex: none; position: relative; width: 220px; height: 104px; display: block">
-        <svg width="220" height="230" viewBox="0 0 220 230" style="position: absolute; left: 0; top: -22px" aria-hidden="true">
-          <circle cx="110" cy="112" r="96" fill="#FBF6EC" stroke="#14306B" stroke-width="3"></circle>
-          <circle cx="110" cy="112" r="88" fill="none" stroke="#14306B" stroke-width="1"></circle>
-          <circle cx="110" cy="112" r="83" fill="none" stroke="#14306B" stroke-width="1" stroke-dasharray="1.5 4"></circle>
-          <g fill="#14306B">
-            <rect x="92" y="34" width="36" height="16" rx="2"></rect>
-            <rect x="80" y="50" width="60" height="18" rx="2"></rect>
-            <rect x="68" y="68" width="84" height="20" rx="2"></rect>
-            <rect x="60" y="88" width="100" height="4" rx="2"></rect>
-          </g>
-          <g fill="none" stroke="#FBF6EC" stroke-width="1.2">
-            <path d="M84 59 Q90 54 96 59 Q102 64 108 59 Q114 54 120 59 Q126 64 132 59 Q136 56 138 58"></path>
-            <path d="M72 78 Q79 72 86 78 Q93 84 100 78 Q107 72 114 78 Q121 84 128 78 Q135 72 142 78 Q147 82 150 79"></path>
-            <path d="M96 42 L124 42"></path>
-          </g>
-          <path d="M110 34 L110 22 M104 26 Q110 18 116 26" stroke="#14306B" stroke-width="2" fill="none"></path>
-          <text x="110" y="118" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="26" fill="#14306B">Little</text>
-          <text x="110" y="154" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="44" fill="#14306B">Dutch</text>
-          <path d="M18 164 L44 158 L36 172 L44 186 L18 180 Z" fill="#0E2453"></path>
-          <path d="M202 164 L176 158 L184 172 L176 186 L202 180 Z" fill="#0E2453"></path>
-          <path d="M38 160 Q110 176 182 160 L182 186 Q110 202 38 186 Z" fill="#14306B"></path>
-          <path d="M42 164 Q110 180 178 164" fill="none" stroke="#FBF6EC" stroke-width="0.8"></path>
-          <path d="M42 182 Q110 198 178 182" fill="none" stroke="#FBF6EC" stroke-width="0.8"></path>
-          <text x="110" y="185" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="17" letter-spacing="8" fill="#FBF6EC">BAKERY</text>
-        </svg>
+      <a href="#top" aria-label="Lil Dutch Bakery home" class="m-crest" style="flex: none; position: relative; width: 210px; height: 104px; display: block">
+        <img src="logo.png" alt="Lil Dutch Bakery" width="640" height="616" style="position: absolute; left: 0; top: 6px; width: 210px; height: auto">
       </a>
 
       <nav aria-label="Primary right" class="m-auto" style="flex: 1 1 300px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 32px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px">
@@ -256,11 +234,13 @@ input,select,textarea{font-family:inherit}
             <path d="M178 400 L178 352 Q190 338 202 352 L202 400"></path>
             <rect x="180" y="250" width="20" height="26" rx="10"></rect>
             <rect x="172" y="300" width="14" height="18"></rect><rect x="194" y="300" width="14" height="18"></rect>
+            <g class="ldb-sails">
             <circle cx="190" cy="178" r="7"></circle>
             <path d="M190 178 L80 70 L60 92 L172 196"></path><path d="M100 90 L80 110 M120 110 L100 130 M140 130 L120 150"></path>
             <path d="M190 178 L300 70 L320 92 L208 196"></path><path d="M280 90 L300 110 M260 110 L280 130 M240 130 L260 150"></path>
             <path d="M190 178 L90 290 L112 308 L200 194"></path><path d="M115 262 L135 280 M140 234 L160 252"></path>
             <path d="M190 178 L300 290 L278 308 L180 194"></path><path d="M265 262 L245 280 M240 234 L220 252"></path>
+            </g>
             <path d="M0 404 Q90 380 180 400 T360 396"></path><path d="M20 414 Q120 396 230 412 T360 410"></path>
             <path d="M60 400 L60 360 M60 360 Q44 350 48 336 Q52 322 60 326 Q68 322 72 336 Q76 350 60 360"></path>
           </g>
@@ -454,9 +434,7 @@ input,select,textarea{font-family:inherit}
   <footer style="background: #14306B; color: #DCE4F2">
     <div style="max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 32px) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px; align-items: flex-start">
       <div style="flex: 1 1 280px; min-width: 0">
-        <p style="margin: 0; font-family: 'Pinyon Script', cursive; font-size: 30px; line-height: 1; color: #FBF6EC">Little</p>
-        <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: 48px; line-height: 1; color: #FBF6EC">Dutch</p>
-        <p style="margin: 8px 0 0; font-family: 'Cinzel', Georgia, serif; font-size: 14px; letter-spacing: 0.5em; color: #FBF6EC">Bakery</p>
+        <img src="logo-cream.png" alt="Lil Dutch Bakery" width="640" height="616" style="display: block; width: 200px; max-width: 100%; height: auto">
         <p style="margin: 14px 0 0; font-size: 14px">Est. [Year] · Baked by hand</p>
       </div>
       <nav aria-label="Footer" style="flex: 1 1 200px; display: flex; flex-direction: column; font-family: 'Playfair Display', Georgia, serif; font-size: 18px">
