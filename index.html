@@ -478,7 +478,7 @@ input,select,textarea{font-family:inherit}
   </footer>
 
 </div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 {
 class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; } setState(o) { Object.assign(this.state, o); } }
@@ -526,10 +526,13 @@ class Component extends DCLogic {
     var T = window.THREE;
     var self = this;
     var canvas = this._canvas;
-    var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var ua = navigator.userAgent || '';
+    var mobile = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
+    var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'default' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.shadowMap.type = mobile ? T.PCFShadowMap : T.PCFSoftShadowMap;
+    canvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); self._fail('the graphics context was lost'); }, false);
     renderer.outputEncoding = T.sRGBEncoding;
     this._renderer = renderer;
 
@@ -566,7 +569,7 @@ class Component extends DCLogic {
     var sun = new T.DirectionalLight('#FFE9C4', 0.9);
     sun.position.set(8, 16, 10);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024);
     var sc = sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     sun.shadow.bias = -0.0008;
     scene.add(sun);
