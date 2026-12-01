@@ -841,21 +841,28 @@ class Component extends DCLogic {
     resize();
     if (window.ResizeObserver) { this._ro = new ResizeObserver(resize); this._ro.observe(parent); }
     this._visible = true;
-    if (window.IntersectionObserver) {
-      this._io = new IntersectionObserver(function (ents) { self._visible = ents[0].isIntersecting; });
-      this._io.observe(canvas);
+    var lastCheck = 0;
+    function checkVisible(now) {
+      if (now - lastCheck < 500) return;
+      lastCheck = now;
+      var r = canvas.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      self._visible = r.bottom > -50 && r.top < vh + 50 && r.height > 0;
     }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var clock = new T.Clock();
     var t = 0;
     var look = new T.Vector3(-0.8, 4.8, -0.6);
+    function loop() { frame(false); }
     function frame(once) {
       if (!self._renderer) return;
-      if (!once) self._raf = requestAnimationFrame(frame);
+      if (!once) self._raf = requestAnimationFrame(loop);
       var dt = once ? 0.016 : Math.min(clock.getDelta(), 0.05);
+      if (!once) checkVisible(performance.now());
       if (!once && (!self._visible || self._paused)) return;
       self._frames = (self._frames || 0) + 1;
+      try {
       t += dt;
       sails.rotation.z -= dt * 0.7;
       clouds.forEach(function (g, i) { g.position.x += dt * (0.25 + i * 0.04); if (g.position.x > 30) g.position.x = -30; });
@@ -886,6 +893,14 @@ class Component extends DCLogic {
       var wantOpen = nearDoor ? -1.35 : 0;
       doorPivot.rotation.y += (wantOpen - doorPivot.rotation.y) * Math.min(1, dt * 6);
       doorway.visible = doorPivot.rotation.y < -0.05;
+      } catch (err) {
+        if (!self._err) {
+          self._err = err;
+          if (window.console) console.warn('Windmill frame error', err);
+          var m = document.getElementById('scene-msg');
+          if (m) { m.textContent = 'Animation error: ' + (err && err.message ? err.message : String(err)); m.style.display = 'block'; }
+        }
+      }
       var sway = reduce ? 0 : 1;
       var ang = -0.32 + Math.sin(t * 0.12) * 0.22 * sway;
       var r = self._dist;
@@ -893,7 +908,7 @@ class Component extends DCLogic {
       camera.lookAt(look);
       renderer.render(scene, camera);
     }
-    frame();
+    frame(false);
 
   }
   renderVals() {
